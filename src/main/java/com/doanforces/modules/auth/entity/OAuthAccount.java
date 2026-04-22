@@ -1,0 +1,22 @@
+package com.doanforces.model.entity;
+
+import jakarta.persistence.*;
+import lombok.*;
+
+@Entity
+@Table(name = "oauth_accounts")
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@Getter @Setter
+public class OAuthAccount extends BaseEntity {
+
+    @ManyToOne
+    @JoinColumn(name = "user_id")
+    private User user;
+
+    private String provider;
+
+    @Column(name = "provider_user_id")
+    private String providerUserId;
+}

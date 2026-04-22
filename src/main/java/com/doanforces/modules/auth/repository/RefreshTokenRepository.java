@@ -1,0 +1,4 @@
+package com.doanforces.modules.auth.repository;
+
+public interface RefreshTokenRepository {
+}
