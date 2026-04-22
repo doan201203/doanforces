@@ -38,3 +38,5 @@ out/
 
 ### Docker secrets ###
 .env
+.codex
+output.txt
