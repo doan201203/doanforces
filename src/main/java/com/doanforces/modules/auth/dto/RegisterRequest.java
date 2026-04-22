@@ -1,17 +1,16 @@
-package com.doanforces.model.dto.user;
+package com.doanforces.modules.auth.dto;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-import javax.validation.constraints.Email;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.Size;
-
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
-public class UserRegisterRequest {
+public class RegisterRequest {
 
     // @Blank
     @NotBlank(message = "username can not be empty !")

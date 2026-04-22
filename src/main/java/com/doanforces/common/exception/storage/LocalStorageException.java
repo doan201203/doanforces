@@ -1,7 +1,13 @@
 package com.doanforces.common.exception.storage;
 
+import com.doanforces.common.enums.LocalStorageErrorCode;
+
 public class LocalStorageException extends RuntimeException {
-    public LocalStorageException(String message) {
-        super(message);
+
+    private final LocalStorageErrorCode errorCode;
+
+    public LocalStorageException(LocalStorageErrorCode errorCode, Throwable e) {
+        super(errorCode.getMessage(), e);
+        this.errorCode = errorCode;
     }
 }

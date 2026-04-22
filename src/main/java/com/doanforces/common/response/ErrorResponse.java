@@ -1,4 +1,4 @@
-package com.doanforces.common;
+package com.doanforces.common.response;
 
 import lombok.*;
 

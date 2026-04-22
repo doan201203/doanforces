@@ -1,3 +1,65 @@
 spring:
   application:
     name: DoanForces
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/doanforces}
+    username: ${SPRING_DATASOURCE_USERNAME:doanforces}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+  jpa:
+    show-sql: ${SPRING_JPA_SHOW_SQL:true}
+    hibernate:
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+  cache:
+    type: redis
+  rabbitmq:
+    password: ${SPRING_RABBITMQ_PASSWORD:}
+    username: ${SPRING_RABBITMQ_USERNAME:doanforces}
+    host: ${SPRING_RABBITMQ_HOST:localhost}
+    port: ${SPRING_RABBITMQ_PORT:5672}
+  mail:
+    host: ${SPRING_MAIL_HOST:smtp.gmail.com}
+    port: ${SPRING_MAIL_PORT:587}
+    username: ${SPRING_MAIL_USERNAME:}
+    password: ${SPRING_MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_GOOGLE_CLIENT_ID:}
+            client-secret: ${SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_GOOGLE_CLIENT_SECRET:}
+            scope:
+              - profile
+              - email
+            redirect-uri: ${SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_GOOGLE_REDIRECT_URI:http://localhost:8080/login/oauth2/code/google}
+  jwt:
+    secret: ${SPRING_JWT_SECRET:change-me-in-env}
+    expires: ${SPRING_JWT_EXPIRES:2}
+logging:
+  level:
+    org:
+      springframework:
+        security: ${LOG_SECURITY_LEVEL:INFO}
+        cache: ${LOG_CACHE_LEVEL:INFO}
+        data:
+          redis:
+            cache: ${LOG_REDIS_CACHE_LEVEL:INFO}
+
+app:
+  oauth2:
+    success-redirect-url: ${APP_OAUTH2_SUCCESS_REDIRECT_URL:http://localhost:3000/login}
+  seed:
+    default-admin:
+      enabled: ${APP_SEED_DEFAULT_ADMIN_ENABLED:false}
+      email: ${APP_SEED_DEFAULT_ADMIN_EMAIL:}
+      password: ${APP_SEED_DEFAULT_ADMIN_PASSWORD:}

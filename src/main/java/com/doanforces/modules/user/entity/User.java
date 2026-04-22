@@ -1,8 +1,10 @@
-package com.doanforces.model.entity;
+package com.doanforces.modules.user.entity;
 
+import com.doanforces.common.BaseEntity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -19,7 +21,7 @@ import java.util.Set;
 @AllArgsConstructor
 @Builder
 @Getter @Setter
-public class User extends BaseEntity {
+public class User extends BaseEntity implements Serializable {
 
     @Column(nullable = false, unique = true)
     private String username;

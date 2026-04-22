@@ -1,8 +1,8 @@
-package com.doanforces.model.dto.user;
+package com.doanforces.modules.auth.dto;
 
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
-import javax.validation.constraints.NotBlank;
 
 @AllArgsConstructor
 @NoArgsConstructor

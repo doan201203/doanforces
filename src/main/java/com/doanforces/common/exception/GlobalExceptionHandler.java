@@ -1,7 +1,9 @@
-package com.doanforces.exception;
+package com.doanforces.common.exception;
 
-import com.doanforces.model.ApiResponse;
-import com.doanforces.model.ErrorResponse;
+import com.doanforces.common.enums.BaseErrorCode;
+import com.doanforces.common.enums.SystemErrorCode;
+import com.doanforces.common.response.ApiResponse;
+import com.doanforces.common.response.ErrorResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -31,12 +33,12 @@ public class GlobalExceptionHandler {
     public ApiResponse<?> handleUncheckedException(Exception exception, WebRequest request) {
 
         log.error(exception.getMessage());
-        ErrorResponse response = buildErrorCodeResponse(ErrorCode.INTERNAL_ERROR, request);
+        ErrorResponse response = buildErrorCodeResponse(SystemErrorCode.INTERNAL_ERROR, request);
 
         return ApiResponse.error(response);
     }
 
-    private ErrorResponse buildErrorCodeResponse(ErrorCode errorCode, WebRequest request) {
+    private ErrorResponse buildErrorCodeResponse(BaseErrorCode errorCode, WebRequest request) {
         return ErrorResponse.builder()
                 .code(errorCode.getCode())
                 .error(errorCode.getStatus().getReasonPhrase())

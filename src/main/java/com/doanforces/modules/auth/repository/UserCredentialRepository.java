@@ -1,4 +1,4 @@
-package com.doanforces.modules.user.repository;
+package com.doanforces.modules.auth.repository;
 
 import com.doanforces.modules.user.entity.User;
 import com.doanforces.modules.auth.entity.UserCredential;

@@ -1,5 +1,7 @@
-package com.doanforces.model.entity;
+package com.doanforces.modules.auth.entity;
 
+import com.doanforces.common.BaseEntity;
+import com.doanforces.modules.user.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
 

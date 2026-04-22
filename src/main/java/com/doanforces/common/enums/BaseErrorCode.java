@@ -1,5 +1,9 @@
 package com.doanforces.common.enums;
 
-public interface ErrorCodeBase {
-    
+import org.springframework.http.HttpStatus;
+
+public interface BaseErrorCode {
+    int getCode();
+    String getMessage();
+    HttpStatus getStatus();
 }

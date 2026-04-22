@@ -1,29 +1,30 @@
-package com.doanforces.service;
+package com.doanforces.modules.auth.service;
 
+import com.doanforces.common.enums.AuthErrorCode;
+import com.doanforces.common.enums.UserErrorCode;
 import com.doanforces.common.exception.BusinessException;
-import com.doanforces.common.exception.ErrorCode;
-import com.doanforces.model.entity.User;
-import com.doanforces.repository.UserRepository;
+import com.doanforces.common.service.BaseRedisService;
+import com.doanforces.modules.user.entity.User;
+import com.doanforces.modules.user.repository.UserRepository;
 import com.doanforces.common.util.MailDetails;
 import com.doanforces.common.util.MailUtil;
-import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Duration;
 import java.security.SecureRandom;
-import java.util.concurrent.TimeUnit;
 
 @Service
 public class OTPService {
 
     private final MailUtil mailUtil;
-    private final RedisTemplate<Object, Object> redisTemplate;
+    private final BaseRedisService baseRedisService;
     private static final String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
     private final UserRepository userRepository;
 
-    public OTPService(MailUtil mailUtil, RedisTemplate<Object, Object> redisTemplate, UserRepository userRepository) {
+    public OTPService(MailUtil mailUtil, BaseRedisService baseRedisService, UserRepository userRepository) {
         this.mailUtil = mailUtil;
-        this.redisTemplate = redisTemplate;
+        this.baseRedisService = baseRedisService;
         this.userRepository = userRepository;
     }
 
@@ -50,23 +51,23 @@ public class OTPService {
         mailUtil.send(mail);
 
         String otpKey = "otp:" + user.getEmail();
-        redisTemplate.opsForValue().set(otpKey, otp, 5, TimeUnit.MINUTES);
+        baseRedisService.set(otpKey, otp, Duration.ofMinutes(5));
     }
 
     @Transactional
     public void verifyOTP(String email, String code) {
 
         User user = userRepository.findByEmail(email)
-                .orElseThrow(() -> new BusinessException(ErrorCode.USER_NOT_FOUND));
+                .orElseThrow(() -> new BusinessException(UserErrorCode.USER_NOT_FOUND));
 
         String otpKey = "otp:" + user.getEmail();
-        Object OTP = redisTemplate.opsForValue().get(otpKey);
+        String OTP = baseRedisService.get(otpKey, String.class);
 
-        if (OTP == null || !OTP.toString().equals(code))
-            throw new BusinessException(ErrorCode.OTP_INVALID);
+        if (OTP == null || !OTP.equals(code))
+            throw new BusinessException(AuthErrorCode.OTP_INVALID);
         user.setActivated(true);
 
-        redisTemplate.delete(otpKey);
+        baseRedisService.delete(otpKey);
     }
     // public sendOTP()
 }

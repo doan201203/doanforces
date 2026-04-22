@@ -1,20 +1,25 @@
-package com.doanforces.common.exception.storage;
+package com.doanforces.common.enums;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+
 
 @Getter
-@AllArgsConstructor
-public enum LocalStorageErrorCode {
+@RequiredArgsConstructor
+public enum LocalStorageErrorCode implements BaseErrorCode {
 
-    FILE_WRITE_ERROR(5001, "Failed to write file to storage"),
-    FILE_READ_ERROR(5002, "Failed to read file from storage"),
-    FILE_DELETE_ERROR(5003, "Failed to delete file from storage"),
-    FILE_NOT_FOUND(5004, "File not found"),
-    STORAGE_UNAVAILABLE(5005, "Storage is unavailable"),
-    DISK_FULL(5006, "No space left on device"),
-    INVALID_FILE_PATH(5007, "Invalid file path");
+    UPLOAD_FAILED(6001, "Upload failed", HttpStatus.INTERNAL_SERVER_ERROR),
+    DOWNLOAD_FAILED(6002, "Download failed", HttpStatus.INTERNAL_SERVER_ERROR),
+    DELETE_FAILED(6003, "Delete failed", HttpStatus.INTERNAL_SERVER_ERROR),
+    SIGN_URL_FAILED(6004, "Generate signed URL failed", HttpStatus.INTERNAL_SERVER_ERROR),
+    CREATE_FAILED(6005, "Create failed", HttpStatus.INTERNAL_SERVER_ERROR),
+    FILE_NOT_FOUND(6006, "File not found", HttpStatus.INTERNAL_SERVER_ERROR),
+    UNZIP_FAILED(6007, "Unzip failed", HttpStatus.INTERNAL_SERVER_ERROR),
+    SAVE_FAILED(6008, "Save failed", HttpStatus.INTERNAL_SERVER_ERROR);
 
     private final int code;
     private final String message;
+    private final HttpStatus status;
 }

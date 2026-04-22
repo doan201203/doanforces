@@ -1,43 +1,51 @@
-package com.doanforces.controller;
+package com.doanforces.modules.user.controller;
 
 import com.doanforces.common.response.ApiResponse;
-import com.doanforces.model.dto.user.LoginRequest;
-import com.doanforces.model.dto.user.UserRegisterRequest;
-import com.doanforces.model.dto.user.UserResponse;
+import com.doanforces.common.util.CustomUserDetails;
 import com.doanforces.modules.auth.service.OTPService;
+import com.doanforces.modules.auth.service.AuthService;
+
+import com.doanforces.modules.user.dto.UserResponse;
+import com.doanforces.modules.user.dto.UserUpdateRequest;
 import com.doanforces.modules.user.service.UserService;
-
-import javax.validation.Valid;
-
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.Objects;
 
 @RestController
 @RequestMapping("/users")
+@Slf4j(topic = "USER-CONTROLLER")
 public class UserController {
 
     private final UserService userService;
-    private final OTPService oTPService;
 
-    public UserController(UserService userService, OTPService oTPService) {
+    public UserController(AuthService authService, OTPService oTPService, UserService userService) {
         this.userService = userService;
-        this.oTPService = oTPService;
     }
 
-    @PostMapping("/register")
-    public ApiResponse<UserResponse> register(@RequestBody @Valid UserRegisterRequest userRegisterRequest) {
+    @GetMapping("/check")
+    @PreAuthorize("hasRole('USER')")
+    public ApiResponse<?> check() {
+        var o = SecurityContextHolder.getContext().getAuthentication();
+        log.info(SecurityContextHolder.getContext().getAuthentication().getName());
 
-        return ApiResponse.success(userService.register(userRegisterRequest));
+        return ApiResponse.success("ok");
     }
 
-    @PutMapping("/verify")
-    public ApiResponse<?> verifyOTP(@RequestParam(name = "email") String email,
-            @RequestParam(name = "code") String code) {
-        oTPService.verifyOTP(email, code);
-        return ApiResponse.success(null);
+    @GetMapping("/me")
+    @PreAuthorize("isAuthenticated()")
+    public ApiResponse<UserResponse> me(@AuthenticationPrincipal CustomUserDetails user) {
+        return ApiResponse.success(userService.getCurrentUser(user));
     }
 
-    @PostMapping("/login")
-    public ApiResponse<?> login(@RequestBody @Valid LoginRequest loginRequest) {
-        return ApiResponse.success(userService.login(loginRequest));
+    @PostMapping("/me")
+    public ApiResponse<UserResponse> updateUser(@AuthenticationPrincipal CustomUserDetails user,
+            @RequestBody UserUpdateRequest request) {
+
+        return ApiResponse.success(userService.updateUser(user, request));
     }
 }

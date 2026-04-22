@@ -1,4 +1,6 @@
 package com.doanforces.modules.contest.dto;
 
-public enum ContestStandingDetailResponse {
+public record ContestStandingDetailResponse(String contestStandingId, String displayId,
+                                            Double score, boolean isAccepted,
+                                            Integer submissionCount) {
 }

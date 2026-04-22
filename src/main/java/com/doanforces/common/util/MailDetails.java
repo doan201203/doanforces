@@ -1,4 +1,4 @@
-package com.doanforces.util;
+package com.doanforces.common.util;
 
 import lombok.Builder;
 import lombok.Data;

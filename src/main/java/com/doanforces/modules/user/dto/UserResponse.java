@@ -1,6 +1,6 @@
-package com.doanforces.model.dto.user;
+package com.doanforces.modules.user.dto;
 
-import com.doanforces.model.entity.Role;
+import com.doanforces.modules.user.entity.Role;
 
 import java.util.Set;
 

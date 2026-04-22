@@ -1,4 +1,6 @@
-package com.doanforces.model.dto.user;
+package com.doanforces.modules.auth.dto;
 
-public record LoginResponse(String username, String accessToken, String refreshToken) {
+import com.doanforces.modules.user.dto.UserResponse;
+
+public record LoginResponse(UserResponse user, String accessToken, String refreshToken) {
 }

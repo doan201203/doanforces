@@ -1,12 +1,8 @@
-package com.doanforces.common.util;
+package com.doanforces.common.service;
 
 import com.doanforces.common.enums.LocalStorageErrorCode;
-import com.doanforces.common.enums.SystemErrorCode;
-import com.doanforces.common.exception.BusinessException;
 import com.doanforces.common.exception.storage.LocalStorageException;
-import com.doanforces.config.MinioConfig;
 import io.minio.*;
-import io.minio.http.Method;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -23,13 +19,10 @@ import java.util.zip.ZipInputStream;
 @Slf4j(topic = "STORAGE-SERVICE")
 public class StorageService {
 
-    private final MinioConfig config;
+//    private final MinioConfig config;
 
-    private final MinioClient client;
 
-    public StorageService(MinioClient minioClient, MinioConfig config) {
-        this.client = minioClient;
-        this.config = config;
+    public StorageService() {
     }
 
     public void deleteRecursive(Path dir) throws LocalStorageException {
@@ -104,76 +97,76 @@ public class StorageService {
 ////        return Files.read
 //    }
 
-    public void put(String key, InputStream file, long size, String contentType) throws Exception {
-        try {
+//    public void put(String key, InputStream file, long size, String contentType) throws Exception {
+//        try {
+//
+//            client.putObject(
+//                    PutObjectArgs.builder()
+//                            .contentType(contentType)
+//                            .bucket(config.getBucket())
+//                            .object(key)
+//                            .stream(file, size, 5 * 1024 * 1024)
+//                            .build()
+//            );
+//        } catch (Exception e) {
+//
+//            log.error(e.getMessage());
+//            throw e;
+//        }
+//    }
 
-            client.putObject(
-                    PutObjectArgs.builder()
-                            .contentType(contentType)
-                            .bucket(config.getBucket())
-                            .object(key)
-                            .stream(file, size, 5 * 1024 * 1024)
-                            .build()
-            );
-        } catch (Exception e) {
-
-            log.error(e.getMessage());
-            throw e;
-        }
-    }
-
-    public InputStream get(String key) throws Exception {
-
-        try {
-
-            return client.getObject(
-                    GetObjectArgs.builder()
-                            .object(key)
-                            .bucket(config.getBucket())
-                            .build()
-            );
-
-        } catch (Exception e) {
-
-            log.error(e.getMessage());
-            throw new BusinessException(LocalStorageErrorCode.DOWNLOAD_FAILED);
-        }
-
-    }
-
-    public void delete(String key) throws Exception {
-
-        try {
-
-             client.removeObject(
-                    RemoveObjectArgs.builder()
-                            .object(key)
-                            .bucket(config.getBucket())
-                            .build()
-            );
-
-        } catch (Exception e) {
-
-            log.error(e.getMessage());
-            throw new BusinessException(LocalStorageErrorCode.DELETE_FAILED);
-        }
-
-    }
-
-    public String genPresignedUrl(String key, Method method) throws Exception {
-        try {
-
-            return client.getPresignedObjectUrl(
-                    GetPresignedObjectUrlArgs.builder()
-                            .expiry(Method.PUT == method ? config.getPutDuration() : config.getGetDuration())
-                            .method(method)
-                            .object(key)
-                            .bucket(config.getBucket())
-                            .build()
-            );
-        } catch (Exception e) {
-            log.error(e.getMessage());
-            throw new BusinessException(LocalStorageErrorCode.SIGN_URL_FAILED);
-        }
-    }
+//    public InputStream get(String key) throws Exception {
+//
+//        try {
+//
+//            return client.getObject(
+//                    GetObjectArgs.builder()
+//                            .object(key)
+//                            .bucket(config.getBucket())
+//                            .build()
+//            );
+//
+//        } catch (Exception e) {
+//
+//            log.error(e.getMessage());
+//            throw new BusinessException(LocalStorageErrorCode.DOWNLOAD_FAILED);
+//        }
+//
+//    }
+//
+//    public void delete(String key) throws Exception {
+//
+//        try {
+//
+//             client.removeObject(
+//                    RemoveObjectArgs.builder()
+//                            .object(key)
+//                            .bucket(config.getBucket())
+//                            .build()
+//            );
+//
+//        } catch (Exception e) {
+//
+//            log.error(e.getMessage());
+//            throw new BusinessException(LocalStorageErrorCode.DELETE_FAILED);
+//        }
+//
+//    }
+//
+//    public String genPresignedUrl(String key, Method method) throws Exception {
+//        try {
+//
+//            return client.getPresignedObjectUrl(
+//                    GetPresignedObjectUrlArgs.builder()
+//                            .expiry(Method.PUT == method ? config.getPutDuration() : config.getGetDuration())
+//                            .method(method)
+//                            .object(key)
+//                            .bucket(config.getBucket())
+//                            .build()
+//            );
+//        } catch (Exception e) {
+//            log.error(e.getMessage());
+//            throw new BusinessException(LocalStorageErrorCode.SIGN_URL_FAILED);
+//        }
+//    }
 }

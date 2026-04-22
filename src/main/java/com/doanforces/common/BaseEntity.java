@@ -1,4 +1,4 @@
-package com.doanforces.model.entity;
+package com.doanforces.common;
 
 import jakarta.persistence.*;
 import lombok.Getter;

@@ -1,6 +1,7 @@
-package com.doanforces.model.entity;
+package com.doanforces.modules.user.entity;
 
-import com.doanforces.model.enums.UserRoleEnum;
+import com.doanforces.common.BaseEntity;
+import com.doanforces.common.enums.UserRoleEnum;
 import jakarta.persistence.*;
 import lombok.*;
 

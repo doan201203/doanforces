@@ -1,4 +1,4 @@
-package com.doanforces.model.enums;
+package com.doanforces.common.enums;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

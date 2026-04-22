@@ -1,6 +1,6 @@
-package com.doanforces.repository;
+package com.doanforces.modules.user.repository;
 
-import com.doanforces.model.entity.User;
+import com.doanforces.modules.user.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
